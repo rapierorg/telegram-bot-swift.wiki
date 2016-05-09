@@ -51,6 +51,6 @@ Run the bot:
 
 Add your bot in Telegram, and play with it:
 
-![](img/word_reverse_bot.jpg)
+<img src="img/word_reverse_bot.jpg" width=300>
 
 Next: [Setting up development environment](https://github.com/zmeyc/telegram-bot-swift/wiki/devenv)
