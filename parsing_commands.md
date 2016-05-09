@@ -105,7 +105,7 @@ Cancellable handler. Return `true` if the command was processed, `false` to cont
 (args: Arguments) -> ()
 (args: Arguments) -> Bool
 ```
-Method taking the captured arguments. Extract arguments by name or by index: `let v = args["name"]` or `let v = args[0]`.
+Handler taking the captured arguments. Extract arguments by name or by index: `let v = args["name"]` or `let v = args[0]`.
 
 ```swift
 () throws -> ()
