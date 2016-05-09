@@ -39,3 +39,5 @@ Target: x86_64-apple-macosx10.9
 ## Xcode
 
 If you plan using Xcode, version 7.3 or later is recommended.
+
+[[Next: Building and running the example projects|examples]]
