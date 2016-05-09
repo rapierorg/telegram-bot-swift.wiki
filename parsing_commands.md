@@ -76,7 +76,7 @@ To capture one or more words, use `Word("name")+`.
 
 To capture zero or more words, use `Word("name")*`.
 
-In handler, process the array:
+In handler, process the array of words:
 
 ```swift
 let words = args["name"].stringArrayValue
