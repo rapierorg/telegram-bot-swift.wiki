@@ -33,3 +33,9 @@ Or run this command in your project's directory:
 swiftenv local DEVELOPMENT-SNAPSHOT-2016-04-12-a 
 ```
 This sets the local application-specific Swift version by writing the version to a .swift-version file in the current directory. It overrides global version.
+
+Run `swift --version` to make sure Swift 3.0 is installed:
+```bash
+Apple Swift version 3.0-dev (LLVM 752e1430fc, Clang 3987718dae, Swift 36739f7b57)
+Target: x86_64-apple-macosx10.9
+```
