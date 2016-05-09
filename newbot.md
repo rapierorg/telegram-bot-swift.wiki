@@ -65,7 +65,7 @@ while let command = bot.nextCommandSync() {
 fatalError("Server stopped due to error: \(bot.lastError)")
 ```
 
-Replace TOKEN with the token obtained from BotFather.
+Replace TOKEN with the token obtained from [BotFather](https://core.telegram.org/bots#6-botfather).
 
 Run `swift build`. If there are no compilation errors, run `.build/debug/todo-bot`.
 
@@ -74,7 +74,7 @@ Otherwise, the bot is ready to accept commands.
 
 Find your bot in Telegram and send him something.
 
-![](img/hello_bot.png)
+<img src="img/hello_bot.png" width=300>
 
 Congratulations, you've just created a simple bot!
 
