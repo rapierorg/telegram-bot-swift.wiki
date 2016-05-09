@@ -56,6 +56,8 @@ Hello, world!
 Edit `Sources/main.swift` to look like this:
 
 ```swift
+import TelegramBot
+
 let bot = TelegramBot(token: "TOKEN")
 
 while let command = bot.nextCommandSync() {
