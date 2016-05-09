@@ -74,7 +74,7 @@ Otherwise, the bot is ready to accept commands.
 
 Find your bot in Telegram and send him something.
 
-<img src="img/hello_bot.png" width=150>
+<img src="img/hello_bot.png" width=300>
 
 Congratulations, you've just created a simple bot!
 
