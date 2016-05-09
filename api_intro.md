@@ -10,7 +10,7 @@ If multiple bots are in a group, users can add bot usernames to commands in orde
 
 So, `/command@nameofmy_bot argument` becomes `/command argument`. Commands addressed to other bots are ignored.
 
-Router class can be used for splitting a command into parts and calling appropriate handler function. More on it in [Parsing the commands](parsing_commands) section.
+Router class can be used for splitting a command into parts and calling appropriate handler functions. More on it in [Parsing the commands](parsing_commands) section.
 
 > Bot fetches it's username from Telegram by issuing a `/getMe` request on start.
 
