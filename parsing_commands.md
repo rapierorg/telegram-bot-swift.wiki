@@ -84,3 +84,35 @@ for word in words { ... }
 ```
 
 There's also `RestOfString("name")` token which captures rest of string as a single string.
+
+## Handler functions
+
+Any function, class method or a closure can be used as a handler.
+
+The following signatures are supported:
+
+```swift
+() -> ()
+```
+Simple handler. Treats the command as processed.
+
+```swift
+() -> Bool
+```
+Cancellable handler. Return `true` if the command was processed, `false` to continue matching other rules.
+
+```swift
+(args: Arguments) -> ()
+(args: Arguments) -> Bool
+```
+Method taking the captured arguments. Extract arguments by name or by index: `let v = args["name"]` or `let v = args[0]`.
+
+```swift
+() throws -> ()
+() throws -> Bool
+(args: Arguments) throws -> ()
+(args: Arguments) throws -> Bool
+```
+Throwing versions of the above. These just pass the exception to the top. Surround `router.processCommand` with `do {} catch {}` if you use them.
+
+More details are available in Router's documentation (to be done, please check the SDK source).
