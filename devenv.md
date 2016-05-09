@@ -1,9 +1,5 @@
 # Setting up development environment
 
-## Xcode
-
-If you plan using Xcode, version 7.3 or later is recommended.
-
 ## Installing Swift
 
 Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-04-12-a` by using [swiftenv](https://github.com/kylef/swiftenv) or by following instructions on [swift.org](https://swift.org).
@@ -39,3 +35,7 @@ Run `swift --version` to make sure Swift 3.0 is installed:
 Apple Swift version 3.0-dev (LLVM 752e1430fc, Clang 3987718dae, Swift 36739f7b57)
 Target: x86_64-apple-macosx10.9
 ```
+
+## Xcode
+
+If you plan using Xcode, version 7.3 or later is recommended.
