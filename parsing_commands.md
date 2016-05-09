@@ -116,3 +116,5 @@ Handler taking the captured arguments. Extract arguments by name or by index: `l
 Throwing versions of the above. These just pass the exception to the top. Surround `router.processCommand` with `do {} catch {}` if you use them.
 
 More details are available in Router's documentation (to be done, please check the SDK source).
+
+[[Back to Wiki Home|home]]
