@@ -1,8 +1,8 @@
 # Setting up development environment
 
-## X-code
+## Xcode
 
-If you plan using X-code, version 7.3 or later is recommended.
+If you plan using Xcode, version 7.3 or later is recommended.
 
 ## Installing Swift
 
