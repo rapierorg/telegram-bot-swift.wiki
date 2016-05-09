@@ -1,5 +1,7 @@
 # Creating a new bot
 
+## Create the project
+
 Create a directory for the project, we'll call the bot `todo-bot`:
 
 ```bash
@@ -42,3 +44,38 @@ Compiling Swift Module 'TelegramBot' (46 sources)
 Compiling Swift Module 'todobot' (1 sources)
 Linking .build/debug/todo-bot
 ```
+
+Try running `.build/debug/todo-bot`:
+
+```bash
+Hello, world!
+```
+
+## Create a simple bot
+
+Edit `Sources/main.swift` to look like this:
+
+```swift
+let bot = TelegramBot(token: "TOKEN")
+
+while let command = bot.nextCommandSync() {
+    bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n") 
+}
+
+fatalError("Server stopped due to error: \(bot.lastError)")
+```
+
+Replace TOKEN with the token obtained from BotFather.
+
+Run `swift build`. If there are no compilation errors, run `.build/debug/todo-bot`.
+
+If you get `fatal error: Unable to fetch bot information`, verify that the token is correct.
+Otherwise, the bot is ready to accept commands.
+
+Find your bot in Telegram and send him something.
+
+![](img/hello_bot.png)
+
+Congratulations, you've just created a simple bot!
+
+Next: [SDK API introduction](api_intro).
