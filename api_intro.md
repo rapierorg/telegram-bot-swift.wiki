@@ -50,4 +50,4 @@ while let command = bot.nextCommandSync() {
 }
 ```
 
-[Parsing the commands](parsing_commands)
+Next: [Parsing the commands](parsing_commands)
