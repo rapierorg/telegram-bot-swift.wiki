@@ -5,6 +5,7 @@
 2. [Building and running the example projects](examples)
 3. [Creating a new bot](newbot)
 4. [API Introduction](api_intro)
+5. [Parsing the commands](parsing_commands)
 
 ## Links
 1. [Bots: an introduction for developers](https://core.telegram.org/bots)
