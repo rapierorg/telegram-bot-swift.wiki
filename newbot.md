@@ -77,5 +77,3 @@ Find your bot in Telegram and send him something.
 <img src="img/hello_bot.png" width=300>
 
 Congratulations, you've just created a simple bot!
-
-Next: [SDK API introduction](api_intro).
