@@ -1,5 +1,11 @@
 # Setting up development environment
 
+## X-code
+
+If you plan using X-code, version 7.3 or later is recommended.
+
+## Installing Swift
+
 Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-04-12-a` by using [swiftenv](https://github.com/kylef/swiftenv) or by following instructions on [swift.org](https://swift.org).
 
 One of possible ways to do this is described below:
