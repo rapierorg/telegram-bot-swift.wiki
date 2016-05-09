@@ -33,5 +33,3 @@ Or run this command in your project's directory:
 swiftenv local DEVELOPMENT-SNAPSHOT-2016-04-12-a 
 ```
 This sets the local application-specific Swift version by writing the version to a .swift-version file in the current directory. It overrides global version.
-
-Next: [Creating a new bot](newbot)
