@@ -52,3 +52,5 @@ Run the bot:
 Add your bot in Telegram, and play with it:
 
 <img src="img/word_reverse_bot.jpg" width=300>
+
+[[Creating a new bot|newbot]]
