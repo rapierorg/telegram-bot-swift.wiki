@@ -18,9 +18,9 @@ Router class can be used for splitting a command into parts and calling appropri
 
 Most API methods have two versions: synchronous and asynchronous. They are distinguished by their suffix, for example: `respondSync` and `respondAsync`.
 
-**Synchronous** methods block the execution until the method is completed.
+**Synchronous** methods block until the operation is completed.
 
-**Asynchronous** methods accept an optional completion handler which will be called when the method is completed.
+**Asynchronous** methods accept an optional completion handler which will be called when the operation is completed.
 
 For example, to send two messages to user guaranteeing the order in which they arrive you can do either:
 
