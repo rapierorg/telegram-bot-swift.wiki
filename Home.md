@@ -1,4 +1,4 @@
-# Telegram Bots Swift SDK Wiki
+# Telegram Bot Swift SDK Wiki
 
 ## Documentation
 1. [Setting up development environment](devenv)
