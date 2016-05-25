@@ -2,28 +2,35 @@
 
 ## Ignoring commands addressed to other bots in group chats
 
-For fetching the commands, use `bot.nextCommandSync()` helper method.
-It will set bot.lastMessage to last fetched message and return the processed command.
+For fetching the messages, use `bot.nextMessageSync()` helper method. It will return the fetched message and will 
+ also set bot.lastMessage to the last fetched message and bot.lastCommand to the last user command, if any.
+
+If bot.lastCommand is nil, then the message is a file attachment or another media type.
 
 > When instance of TelegramBot class is constructed, it issues `/getMe` request and fetches the bot's name. This name is then used to distinguish this bot's commands from other bots in group chats.
 
-If user sends `/command@name_of_bot more text` command, `bot.nextCommandSync()` will return `/command more text`.
+Messages addressed to other bots will be silently ignored unless you pass `onlyMyMessages: false` flag to `nextMessageSync()`.
 
 ## Constructing the router
 
-Router maps commands to their handler functions. If you don't want to simply ignore the text which router didn't match (and you probably don't), pass a partialMatchHandler to it:
-
+Router maps commands to their handler functions.
 
 ```swift
-let router = Router(partialMatchHandler: controller.partialMatchHandler)
+let router = Router(bot)
+router["command1"] = handler1
+router["command2"] = handler2
+...
+router.process(command)
 ```
 
-In partial match handler tell the user that his input was ignored:
+If user passes more arguments than command handler expects, a warning will be issued. You can customize this behavior by passing your own partial match handler to router:
 
 ```swift
-    func partialMatchHandler(unmatched: String, args: Arguments, path: Path) {
-        bot.respondAsync("Part of your input was ignored: \(unmatched)")
+    func partialMatchHandler(args: Arguments) -> Bool {
+        bot.respondAsync("Part of your input was ignored: \(args.scanRestOfString())")
+        return true
     }
+    router.partialMatch = partialMatchHangler
 ```
 
 So, for example, if we have a command `swap` which expects two arguments, but user types: `/swap aaa bbb ccc`, he will see: 
@@ -32,58 +39,73 @@ bbb aaa
 Part of your input was ignored: ccc
 ```
 
+If the command is not found, a warning will also be issued. This can also be customized:
+
+```swift
+func unknownCommandHandler(args: Arguments) -> Bool {
+    guard message.chat.type == .privateChat else { return false }
+    guard session.started else {
+        bot.respondAsync("Bot is inactive, please type /start")
+        return true
+    }		
+    bot.respondAsync("Unknown command. /help")
+    return true
+}
+router.unknownCommand = unknownCommandHandler
+```
+
+Of course, you can also pass closures or class methods to router.
+
 ## Adding paths to router
 
 Any bot typically processes at least these 4 commands:
 
 ```swift
-router.addPath([Command("start")], controller.start)
-router.addPath([Command("stop")], controller.stop)
-router.addPath([Command("help")], controller.help)
-router.addPath([Command("settings")], controller.settings)
+router["start"] = controller.start
+router["stop"] = controller.stop
+router["help"] = controller.help
+router["settings"] = controller.settings
 ```
 
-First argument is a token. `Command` is a special token, which works differently in private and group chats.
+Command name is processed differently in private and group chats.
 
-* In private chats slash is optional. `Command("start")` matches `/start` as well as `start`.
+* In private chats slash is optional. `start` matches `/start` as well as `start`.
 * It group chats it only matches `/start`.
 
-If you don't want optional slash in private chat, pass an option to Command:
+If you don't want optional slash in private chat, pass a `slash` option:
 
 ```swift
-router.addPath([Command("mycommand", slash: .Required)], controller.myHandler)
+router["mycommand", slash: .Required] = controller.myHandler
 ```
 
 ## Commands with arguments
 
-Words can be captured and then processed by using a `Word` token.
+Words can be captured and then processed by using a `scanWord` method.
 
 ```swift
-router.addPath([Command("process_word"), Word("argument_name")], controller.processWord)
-```
-
-Controller's method can look like this:
-
-```swift
+router["process_word"] = controller.processWord
+...
 class Controller {
     func processWord(args: Arguments) {
-        let word = args["argument_name"].stringValue
-        respondAsync("You said: \(word)")
+        guard let word = args.scanWord() else {
+            bot.respondAsync("Expected argument")
+            return
+        }
+        bot.respondAsync("You said: \(word)")
     }
+}
 ```
 
-To capture one or more words, use `Word("name")+`.
-
-To capture zero or more words, use `Word("name")*`.
-
-In handler, process the array of words:
+To split string into many words, use `args.scanWords()`.
 
 ```swift
-let words = args["name"].stringArrayValue
+let words = args.scanWords()
 for word in words { ... }
 ```
 
-There's also `RestOfString("name")` token which captures rest of string as a single string.
+Check `Arguments.swift` source code for more parsing options. Internally it uses NSScanner, so it's methods can be used as well. Make to sure to fetch all the arguments, otherwise partialMatchHandler will come into play.
+
+There's also `args.scanRestOfString()` method which captures rest of string as a single string.
 
 ## Handler functions
 
@@ -105,7 +127,7 @@ Cancellable handler. Return `true` if the command was processed, `false` to cont
 (args: Arguments) -> ()
 (args: Arguments) -> Bool
 ```
-Handler taking the captured arguments. Extract arguments by name or by index: `let v = args["name"]` or `let v = args[0]`.
+Handler taking the captured arguments. Extract arguments by calling corresponding methods of `args`.
 
 ```swift
 () throws -> ()
@@ -113,8 +135,8 @@ Handler taking the captured arguments. Extract arguments by name or by index: `l
 (args: Arguments) throws -> ()
 (args: Arguments) throws -> Bool
 ```
-Throwing versions of the above. These just pass the exception to the top. Surround `router.processCommand` with `do {} catch {}` if you use them.
+Throwing versions of the above. These just pass the exception your code raises to the top. Surround `router.process(command)` with `do {} catch {}` if you use them.
 
-More details are available in Router's documentation (to be done, please check the SDK source).
+More details are available in Router's documentation (to be done, please check the SDK source until then).
 
 [[Back to Wiki Home|home]]
