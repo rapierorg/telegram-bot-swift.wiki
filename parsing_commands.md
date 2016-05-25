@@ -3,7 +3,7 @@
 ## Ignoring commands addressed to other bots in group chats
 
 For fetching the messages, use `bot.nextMessageSync()` helper method. It will return the fetched message and will 
- also set bot.lastMessage to the last fetched message and bot.lastCommand to the last user command, if any.
+ also set `bot.lastMessage` to the last fetched message and `bot.lastCommand` to the last user command, if any.
 
 If bot.lastCommand is nil, then the message is a file attachment or another media type.
 
