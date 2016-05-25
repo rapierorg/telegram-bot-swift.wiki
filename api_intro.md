@@ -50,6 +50,7 @@ while let message = bot.nextMessageSync() {
     if let command = bot.lastCommand {
         bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n") 
     }
-}```
+}
+```
 
 [[Next: Parsing the commands|parsing_commands]]
