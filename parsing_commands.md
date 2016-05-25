@@ -5,7 +5,7 @@
 For fetching the messages, use `bot.nextMessageSync()` helper method. It will return the fetched message and will 
  also set `bot.lastMessage` to the last fetched message and `bot.lastCommand` to the last user command, if any.
 
-If bot.lastCommand is nil, then the message is a file attachment or another media type.
+If `bot.lastCommand is nil`, then the message is a file attachment or another media type.
 
 > When instance of TelegramBot class is constructed, it issues `/getMe` request and fetches the bot's name. This name is then used to distinguish this bot's commands from other bots in group chats.
 
