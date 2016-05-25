@@ -103,7 +103,7 @@ let words = args.scanWords()
 for word in words { ... }
 ```
 
-Check `Arguments.swift` source code for more parsing options. Internally it uses NSScanner, so it's methods can be used as well. Make to sure to fetch all the arguments, otherwise partialMatchHandler will come into play.
+Check `Arguments.swift` source code for more parsing options. Internally it uses NSScanner, so it's methods can be used as well. Make sure to fetch all the arguments, otherwise partialMatchHandler will come into play.
 
 There's also `args.scanRestOfString()` method which captures rest of string as a single string.
 
