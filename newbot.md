@@ -60,8 +60,10 @@ import TelegramBot
 
 let bot = TelegramBot(token: "TOKEN")
 
-while let command = bot.nextCommandSync() {
-    bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n") 
+while let message = bot.nextMessageSync() {
+    if let command = bot.lastCommand {
+        bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n") 
+    }
 }
 
 fatalError("Server stopped due to error: \(bot.lastError)")
