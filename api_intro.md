@@ -46,9 +46,10 @@ Completion handler is called on the main thread by default.
 For simplicity, it's possible to synchronously process messages, but respond asynchronously to avoid blocking the processing of the next message. So, a typical bot's main loop looks like this:
 
 ```swift
-while let command = bot.nextCommandSync() {
-    bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n")
-}
-```
+while let message = bot.nextMessageSync() {
+    if let command = bot.lastCommand {
+        bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n") 
+    }
+}```
 
 [[Next: Parsing the commands|parsing_commands]]
