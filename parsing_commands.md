@@ -39,11 +39,11 @@ bbb aaa
 Part of your input was ignored: ccc
 ```
 
-If the command is not found, a warning will also be issued. This can also be customized:
+If the command is not found, a warning will also be issued. This also can be customized:
 
 ```swift
 func unknownCommandHandler(args: Arguments) -> Bool {
-    guard message.chat.type == .privateChat else { return false }
+    guard bot.lastMessage.chat.type == .privateChat else { return false }
     guard session.started else {
         bot.respondAsync("Bot is inactive, please type /start")
         return true
