@@ -49,5 +49,5 @@ This can also be messed around with! This is the arrangement of your buttons! Cu
 
 Now, play around and create awesome keyboards!  
 
-Next: Dev-Enviroment
+Next: 
 [Dev-Enviroment](https://github.com/zmeyc/telegram-bot-swift/wiki/Dev-Environment)
