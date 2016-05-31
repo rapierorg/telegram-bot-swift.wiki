@@ -53,4 +53,4 @@ while let message = bot.nextMessageSync() {
 }
 ```
 
-[[Next: Parsing the commands|parsing_commands]]
+[[Next: Parsing the commands|Parsing Commands]]
