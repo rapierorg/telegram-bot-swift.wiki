@@ -82,4 +82,4 @@ Find your bot in Telegram and send him something.
 
 Congratulations, you've just created a simple bot!
 
-[[Next: API Introduction|api_intro]]
+[[Next: API Introduction|API Intro]]
