@@ -1,5 +1,5 @@
 # How to create a Custom Keyboard  
-<img src="https://lh3.googleusercontent.com/27CWEFRuwXGSH1t3904Zu-yqkgvrhBa5kEYhLGnTO1wysAu5M-5m-bN-XHPAppq7ofN1_5sh=w1394-h1224-no" data-canonical-src="https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png" width="300" height="300" />  
+<img src="https://lh3.googleusercontent.com/27CWEFRuwXGSH1t3904Zu-yqkgvrhBa5kEYhLGnTO1wysAu5M-5m-bN-XHPAppq7ofN1_5sh=w1394-h1224-no" data-canonical-src="https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png" width="340" height="300" />  
 
 ***
 
