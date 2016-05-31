@@ -4,7 +4,7 @@
 1. [Setting up development environment](Dev Environment)
 2. [Building and running the example projects](Examples)
 3. [Creating a new bot](New Bot)
-4. [API Introduction](api_intro)
+4. [API Introduction](API Intro)
 5. [Parsing Commands](Parsing Commands)
 
 ## Links
