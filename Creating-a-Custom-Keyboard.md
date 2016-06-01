@@ -50,4 +50,4 @@ This can also be messed around with! This is the arrangement of your buttons! Cu
 Now, play around and create awesome keyboards!  
 
 Next: 
-[Setting Up Development Environment](https://github.com/zmeyc/telegram-bot-swift/wiki/Dev-Environment)
+[Storing Data in SQLite Database](https://github.com/zmeyc/telegram-bot-swift/wiki/Storing-Data-in-SQLite-Database)
