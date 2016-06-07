@@ -12,6 +12,8 @@ TBD: an example using an SQLite database.
 
 ## Building a bot
 
+Let's build the second example.
+
 ```bash
 git clone https://github.com/zmeyc/telegram-bot-swift.git
 cd telegram-bot-swift/Examples/word-reverse-bot
@@ -31,6 +33,10 @@ Compiling Swift Module 'wordreversebot' (1 sources)
 Linking .build/debug/word-reverse-bot
 ```
 
+Storing the token in source code is not a good idea, so there are two options of passing the token to bot:
+
+### Via environment variable:
+
 Add the bot's token to `~/.profile`:
 ```
 export WORD_REVERSE_BOT_TOKEN="TOKEN"
@@ -43,7 +49,13 @@ And reload the environment:
 source ~/.profile
 ```
 
-Run the bot:
+### By storing the token in a file:
+
+```
+echo "TOKEN" > WORD_REVERSE_BOT_TOKEN
+```
+
+### Run the bot
 
 ```
 .build/debug/word-reverse-bot
@@ -51,4 +63,6 @@ Run the bot:
 
 Add your bot in Telegram, and play with it:
 
-![](img/word_reverse_bot.jpg)
+<img src="img/word_reverse_bot.jpg" width=300>
+
+[[Next: Creating a new bot|New Bot]]
