@@ -51,6 +51,20 @@ Try running `.build/debug/todo-bot`:
 Hello, world!
 ```
 
+## Create Xcode project
+
+Working from command-line without autocomplete is not very convenient. To create Xcode project, run:
+
+```bash
+swift build -X
+```
+
+This will produce `todo-bot.xcodeproj`. Open it in Xcode and switch scheme to the bottom one:
+
+<img src="img/hello_bot.png" width=419>
+
+Build the project and run it.
+
 ## Create a simple bot
 
 Edit `Sources/main.swift` to look like this:
@@ -60,10 +74,11 @@ import TelegramBot
 
 let bot = TelegramBot(token: "TOKEN")
 
-while let message = bot.nextMessageSync() {
-    if let command = bot.lastCommand {
-        bot.respondAsync("Hi \(bot.lastMessage.from.firstName)! You said: \(command).\n") 
-    }
+while let update = bot.nextUpdateSync() {
+	if let message = update.message, let text = message.text {
+		bot.sendMessageAsync(chat_id: message.from.id,
+		                     text: "Hi \(message.from.first_name)! You said: \(text).\n")
+	}
 }
 
 fatalError("Server stopped due to error: \(bot.lastError)")
