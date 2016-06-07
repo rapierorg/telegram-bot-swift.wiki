@@ -61,7 +61,7 @@ swift build -X
 
 This will produce `todo-bot.xcodeproj`. Open it in Xcode and switch scheme to the bottom one:
 
-<img src="img/hello_bot.png" width=419>
+<img src="img/scheme.jpg" width=419>
 
 Build the project and run it.
 
