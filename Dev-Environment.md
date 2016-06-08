@@ -11,6 +11,8 @@ Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-06-06-a`:
 
 Run Xcode. Make sure that the correct snapshot is selected in `Xcode -> Toolchains`:
 
+<img src="img/toolchain.jpg" width=664>
+
 [[Next: Building and running the example projects|examples]]
 
 ## Developing from console
