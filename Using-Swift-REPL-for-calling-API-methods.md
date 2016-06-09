@@ -65,4 +65,49 @@ import TelegramBot
 let bot = TelegramBot(token: readToken("HELLO_BOT_TOKEN"))
 ```
 
-Bot is now ready to execute commands.
+Bot is now ready to execute commands. Let's sum it up::
+
+```
+export HELLO_BOT_TOKEN="token obtained from BotFather"
+lldb -o run .build/debug/hello-bot
+CTRL-C
+repl
+import TelegramBot
+let bot = TelegramBot(token: readToken("HELLO_BOT_TOKEN"))
+```
+
+Ready. Let's try some commands. 
+
+> `TAB` can be used for auto completing commands.
+
+In real apps you'll want to use asynchronous versions of API methods, but for REPL synchronous ones are more convenient:
+
+```
+let chatId: Int64 = 12345678  // <- from.id you've written down
+bot.sendMessageSync(chatId, "Hello")?.prettyPrint()
+```
+
+`sendMessage` result will be printed with indentation, for this command it returns:
+
+```
+endpoint: sendMessage, data: text=Hello&chat_id=78440479
+{
+  "chat" : {
+    "username" : "username",
+    "id" : 12345678,
+    "last_name" : "Lastname",
+    "type" : "private",
+    "first_name" : "Firstname"
+  },
+  "date" : 1465512130,
+  "from" : {
+    "id" : 12345678,
+    "first_name" : "TestBot",
+    "username" : "test_bot"
+  },
+  "message_id" : 886,
+  "text" : "Hello"
+}
+```
+
+Also, the message will appear in Telegram Client.
