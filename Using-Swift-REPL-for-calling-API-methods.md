@@ -65,7 +65,7 @@ import TelegramBot
 let bot = TelegramBot(token: readToken("HELLO_BOT_TOKEN"))
 ```
 
-Bot is now ready to execute commands. Let's sum it up::
+Bot is now ready to execute commands. Let's sum it up:
 
 ```
 export HELLO_BOT_TOKEN="token obtained from BotFather"
