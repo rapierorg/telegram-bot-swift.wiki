@@ -56,7 +56,7 @@ REPL prompt will appear:
   1>  
 ```
 
-Note that when using Xcode, you can skip all of this and simply place a breakpoint in main loop, then in debugger run `repl`.
+> When using Xcode, you can skip all of this and simply place a breakpoint in main loop, then in debugger run `repl`.
 
 Init a bot instance:
 
