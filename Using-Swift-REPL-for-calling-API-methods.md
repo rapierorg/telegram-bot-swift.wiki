@@ -87,10 +87,9 @@ let chatId: Int64 = 12345678  // <- from.id you've written down
 bot.sendMessageSync(chatId, "Hello")?.prettyPrint()
 ```
 
-`sendMessage` result will be printed with indentation, for this command it returns:
+`prettyPrint()` will print `sendMessage` result with indentation, for this command it returns:
 
 ```
-endpoint: sendMessage, data: text=Hello&chat_id=78440479
 {
   "chat" : {
     "username" : "username",
@@ -110,4 +109,4 @@ endpoint: sendMessage, data: text=Hello&chat_id=78440479
 }
 ```
 
-Also, the message will appear in Telegram Client.
+Also, `"Hello"` will appear in Telegram Client.
