@@ -110,3 +110,5 @@ bot.sendMessageSync(chatId, "Hello")?.prettyPrint()
 ```
 
 Also, `"Hello"` will appear in Telegram Client.
+
+<img src="img/hello.png" width=184>
