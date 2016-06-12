@@ -7,7 +7,7 @@ Create a directory for the project, we'll call the bot `todo-bot`:
 ```bash
 mkdir todo-bot
 cd todo-bot
-swift build --init
+swift package init --type executable
 ```
 
 We now have the following project structure:
