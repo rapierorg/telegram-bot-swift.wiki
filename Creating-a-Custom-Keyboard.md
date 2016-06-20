@@ -3,7 +3,7 @@
 
 ***
 
-A custom keyboard can only be activated in a router[...] function (as of v0.5.1):  
+A custom keyboard can be activated like this:
 
 ```swift
 router["/start"] = { (context: Context) -> () in
