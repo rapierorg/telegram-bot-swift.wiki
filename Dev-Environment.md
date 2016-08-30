@@ -4,10 +4,10 @@
 
 Download and install Xcode 7.3.1 from App Store.
 
-Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-06-20-a`:
+Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-08-26-a`:
 
 * Download a .pkg installer from [swift.org](https://swift.org/download/#snapshots)
-* Run `swift-DEVELOPMENT-SNAPSHOT-2016-06-20-a-osx.pkg`
+* Run `swift-DEVELOPMENT-SNAPSHOT-2016-08-26-a-osx.pkg`
 
 Run Xcode. Make sure that the correct snapshot is selected in `Xcode -> Toolchains`:
 
@@ -30,8 +30,8 @@ source ~/.profile
 Install the snapshot and make it the default:
 
 ```bash
-swiftenv install DEVELOPMENT-SNAPSHOT-2016-06-20-a
-swiftenv global DEVELOPMENT-SNAPSHOT-2016-06-20-a 
+swiftenv install DEVELOPMENT-SNAPSHOT-2016-08-26-a
+swiftenv global DEVELOPMENT-SNAPSHOT-2016-08-26-a 
 ```
 
 Run `swift --version` to make sure Swift 3.0 is installed:
