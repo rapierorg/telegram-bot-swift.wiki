@@ -17,7 +17,7 @@ Run Xcode. Make sure that the correct snapshot is selected in `Xcode -> Toolchai
 
 ## Developing from console
 
-Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-06-20-a` by using [swiftenv](https://github.com/kylef/swiftenv) or by following instructions on [swift.org](https://swift.org).
+Install `Swift 3.0 DEVELOPMENT-SNAPSHOT-2016-08-26-a` by using [swiftenv](https://github.com/kylef/swiftenv) or by following instructions on [swift.org](https://swift.org).
 
 Install swiftenv:
 
