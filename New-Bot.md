@@ -15,7 +15,8 @@ We now have the following project structure:
 ```bash
 ├── Package.swift
 ├── Sources
-│   └── main.swift
+│   └── todo-bot
+│       └── main.swift
 └── Tests
 ```
 
@@ -26,26 +27,42 @@ import PackageDescription
 
 let package = Package(
     name: "todo-bot",
+    products: [
+        // Products define the executables and libraries produced by a package, and make them visible to other packages.
+        .executable(
+            name: "todo-bot",
+            targets: ["todo-bot"]),
+        ],
     dependencies: [
-        .Package(url: "https://github.com/zmeyc/telegram-bot-swift.git", majorVersion: 0)
-    ]
+        // Dependencies declare other packages that this package depends on.
+        // .package(url: /* package url */, from: "1.0.0"),
+        .package(url: "https://github.com/zmeyc/telegram-bot-swift.git", .branch("dev")),
+        ],
+    targets: [
+        // Targets are the basic building blocks of a package. A target can define a module or a test suite.
+        // Targets can depend on other targets in this package, and on products in packages which this package depends on.
+        .target(
+            name: "hello-bot",
+            dependencies: ["TelegramBotSDK"]),
+        ]
 )
 ```
 
 Run `swift build`:
 
 ```bash
+Fetching https://github.com/zmeyc/telegram-bot-swift.git
+Fetching https://github.com/zmeyc/CCurl.git
 Cloning https://github.com/zmeyc/telegram-bot-swift.git
-Resolved version: 0.2.1
-Cloning https://github.com/IBM-Swift/SwiftyJSON.git
-Resolved version: 6.0.0
-Compiling Swift Module 'SwiftyJSON' (3 sources)
-Compiling Swift Module 'TelegramBot' (46 sources)
-Compiling Swift Module 'todobot' (1 sources)
-Linking .build/debug/todo-bot
+Resolving https://github.com/zmeyc/telegram-bot-swift.git at dev
+Cloning https://github.com/zmeyc/CCurl.git
+Resolving https://github.com/zmeyc/CCurl.git at 0.0.2
+Compile Swift Module 'TelegramBotSDK' (195 sources)
+Compile Swift Module 'todo_bot' (1 sources)
+Linking ./.build/x86_64-apple-macosx10.10/debug/todo-bot
 ```
 
-Try running `.build/debug/todo-bot`:
+Try running `.build/x86_64-apple-macosx10.10/debug/todo-bot`:
 
 ```bash
 Hello, world!
@@ -56,7 +73,7 @@ Hello, world!
 Working from command-line without autocomplete is not very convenient. To create Xcode project, run:
 
 ```bash
-swift build -X
+swift package generate-xcodeproj
 ```
 
 This will produce `todo-bot.xcodeproj`. Open it in Xcode and switch scheme to the bottom one:
@@ -75,9 +92,10 @@ import TelegramBot
 let bot = TelegramBot(token: "TOKEN")
 
 while let update = bot.nextUpdateSync() {
-	if let message = update.message, let text = message.text {
+        guard let from = message.from else { ... }
+	if let message = update.message, let text = message.text, let from = message.from {
 		bot.sendMessageAsync(chat_id: message.from.id,
-		                     text: "Hi \(message.from.first_name)! You said: \(text).\n")
+		                     text: "Hi \(from.first_name)! You said: \(text).\n")
 	}
 }
 
@@ -86,7 +104,7 @@ fatalError("Server stopped due to error: \(bot.lastError)")
 
 Replace TOKEN with the token obtained from [BotFather](https://core.telegram.org/bots#6-botfather).
 
-Run `swift build`. If there are no compilation errors, run `.build/debug/todo-bot`.
+Run `swift build`. If there are no compilation errors, run `.build/x86_64-apple-macosx10.10/debug/todo-bot`.
 
 If you get `fatal error: Unable to fetch bot information`, verify that the token is correct.
 Otherwise, the bot is ready to accept commands.
