@@ -1,7 +1,6 @@
 # Telegram Bot Swift SDK Wiki
 
 ## Documentation
-1. [Setting up development environment](Dev Environment)
 2. [Building and running the example projects](Examples)
 3. [Creating a new bot](New Bot)
 4. [API Introduction](API Intro)
